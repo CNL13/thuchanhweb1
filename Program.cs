@@ -1,0 +1,36 @@
+
+using Microsoft.AspNetCore.Builder;
+using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Hosting;
+
+var builder = WebApplication.CreateBuilder(args);
+builder.Services.AddControllersWithViews();
+
+var app = builder.Build();
+
+if (!app.Environment.IsDevelopment())
+{
+    app.UseExceptionHandler("/Home/Error");
+}
+
+app.UseStaticFiles();
+app.UseRouting();
+
+// Default routes
+app.MapControllerRoute(
+    name: "default",
+    pattern: "{controller=Home}/{action=Index}/{id?}");
+
+// Convenience admin routes (explicit names)
+app.MapControllerRoute(
+    name: "admin_student_list",
+    pattern: "Admin/Student/List",
+    defaults: new { controller = "Student", action = "Index" }
+);
+app.MapControllerRoute(
+    name: "admin_student_add",
+    pattern: "Admin/Student/Add",
+    defaults: new { controller = "Student", action = "Create" }
+);
+
+app.Run();

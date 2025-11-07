@@ -1,0 +1,45 @@
+
+@model IEnumerable<thuchanhweb1.Models.Student>
+@{
+    ViewData["Title"] = "Danh sách sinh viên";
+}
+
+<a asp-action="Create" class="btn btn-primary mb-3">Create Student</a>
+<a class="btn btn-outline-secondary mb-3 ms-2" href="/Admin/Student/Add">Admin: Add</a>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Mã</th>
+            <th>Họ tên</th>
+            <th>Ngày sinh</th>
+            <th>Ngành</th>
+            <th>Giới tính</th>
+            <th>Hệ ĐT</th>
+            <th>Địa chỉ</th>
+            <th>Email</th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var s in Model)
+{
+    string branchName = s.Branch switch {
+        thuchanhweb1.Models.Branch.IT => "CNTT",
+        thuchanhweb1.Models.Branch.BE => "Kinh tế",
+        thuchanhweb1.Models.Branch.CE => "Công trình",
+        thuchanhweb1.Models.Branch.EE => "Điện, Điện tử",
+        _ => s.Branch.ToString()
+    };
+    <tr>
+        <td>@s.Id</td>
+        <td>@s.Name</td>
+        <td>@s.DateOfBirth.ToString("dd/MM/yyyy")</td>
+        <td>@branchName</td>
+        <td>@(s.Gender == thuchanhweb1.Models.Gender.Male ? "Nam" : "Nữ")</td>
+        <td>@(s.IsRegular ? "Chính quy" : "Phi chính quy")</td>
+        <td>@s.Address</td>
+        <td>@s.Email</td>
+    </tr>
+}
+    </tbody>
+</table>
